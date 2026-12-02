@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>따릉이 정거장 100곳 선발 지도</title>
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="page-header">
+    <h1>따릉이 정거장 100곳 선발 지도</h1>
+    <p class="sub">표준화 KMeans 군집(k=4) 기준 · 군집별 비율만큼 일평균 이용건수 상위 정거장을 선발합니다 · 대상 <span id="total-count">-</span>곳</p>
+  </header>
+
+  <main class="layout">
+    <!-- 조정 패널 -->
+    <aside class="panel">
+      <h2>군집별 선발 비율</h2>
+      <p class="hint">막대를 움직인 뒤 <b>재계산</b>을 누르면 지도와 표가 바뀝니다. 비율 합계가 100%가 아니면 자동으로 비례 환산합니다.</p>
+      <div id="sliders"></div>
+
+      <div class="sum-row">
+        <span>비율 합계</span>
+        <span id="weight-sum">100%</span>
+      </div>
+
+      <div class="btn-row">
+        <button id="btn-recalc" class="btn primary">재계산</button>
+        <button id="btn-reset" class="btn">초기화 (25%씩)</button>
+      </div>
+      <p id="pending" class="pending" hidden>변경 사항이 아직 반영되지 않았습니다.</p>
+
+      <h2 class="mt">지도 표시</h2>
+      <label class="check"><input type="checkbox" id="only-selected"> 선발된 정거장만 보기</label>
+      <div id="legend" class="legend"></div>
+    </aside>
+
+    <!-- 지도 -->
+    <section class="map-wrap">
+      <div id="map" role="region" aria-label="정거장 지도"></div>
+      <p id="map-notice" class="map-notice" hidden></p>
+    </section>
+  </main>
+
+  <!-- 요약 -->
+  <section class="summary">
+    <div class="kpis" id="kpis"></div>
+
+    <div class="summary-grid">
+      <div class="card">
+        <h2>구별 선발 정거장 수</h2>
+        <div id="gu-bars" class="bars"></div>
+      </div>
+
+      <div class="card">
+        <div class="table-head">
+          <h2>선발 정거장 이용현황</h2>
+          <div class="table-tools">
+            <label>자치구
+              <select id="gu-filter"><option value="">전체</option></select>
+            </label>
+            <button id="btn-copy" class="btn small" title="엑셀이나 구글 시트에 바로 붙여넣을 수 있습니다">표 복사</button>
+            <button id="btn-csv" class="btn small">CSV 내려받기</button>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table id="station-table">
+            <thead>
+              <tr>
+                <th data-key="rank" class="num">순위</th>
+                <th data-key="name">정거장</th>
+                <th data-key="gu">자치구</th>
+                <th data-key="c">군집</th>
+                <th data-key="avg" class="num">일평균</th>
+                <th data-key="total" class="num">누적 이용</th>
+                <th data-key="am" class="num">출근비중</th>
+                <th data-key="pm" class="num">퇴근비중</th>
+                <th data-key="we" class="num">주말비중</th>
+                <th data-key="racks" class="num">거치대</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="hint">표의 행을 누르면 지도에서 해당 정거장으로 이동합니다. 열 제목을 누르면 정렬됩니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="page-footer">
+    데이터: 따릉이 대여소별 시간대 이용건수(2025-06-01 ~ 2026-06-30) 가공 수업용 자료 · 자치구 경계: 통계청(2013), southkorea/seoul-maps · 배경 지도: © OpenStreetMap contributors, © CARTO, © Esri
+  </footer>
+
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="data/stations.js"></script>
+  <script src="data/seoul_gu.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
